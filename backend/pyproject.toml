@@ -1,0 +1,52 @@
+[project]
+name = "contextual-news-backend"
+version = "0.1.0"
+description = "Contextual News Data Retrieval System backend"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.111.0",
+  "uvicorn[standard]>=0.30.0",
+  "pydantic>=2.7.0",
+  "pydantic-settings>=2.2.1",
+  "sqlalchemy>=2.0.29",
+  "asyncpg>=0.29.0",
+  "alembic>=1.13.1",
+  "httpx>=0.27.0",
+  "structlog>=24.1.0",
+  "prometheus-client>=0.20.0",
+  "opentelemetry-sdk>=1.24.0",
+  "opentelemetry-instrumentation-fastapi>=0.45b0",
+  "opentelemetry-exporter-otlp>=1.24.0",
+  "python-dateutil>=2.9.0",
+  "tenacity>=8.2.3",
+  "redis>=5.0.4",
+  "arq>=0.26.2",
+  "beautifulsoup4>=4.12.3",
+  "lxml>=5.2.1",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.25.0"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+warn_return_any = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
